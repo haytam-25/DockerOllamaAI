@@ -1,0 +1,38 @@
+services:
+
+  cliente:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    networks:
+      - red-back-front
+    depends_on:
+      - backend
+    volumes:
+      - ./cliente/nginx.conf:/etc/nginx/conf.d/default.conf
+      - ./cliente/index.html:/usr/share/nginx/html/index.html
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    networks:
+      - red-back-front
+      - red-back-ai
+    
+
+  ollama:
+    image: ollama/ollama
+    networks:
+      - red-back-ai
+    volumes:
+      - modelos-ai-ollama:/root/.ollama
+    
+networks:
+  red-back-ai:
+    driver: bridge
+  red-back-front:
+    driver: bridge
+
+volumes:
+  modelos-ai-ollama:
