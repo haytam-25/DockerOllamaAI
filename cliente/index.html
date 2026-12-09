@@ -15,7 +15,7 @@
         
         const button = document.getElementById("send");
         const fieldMessage = document.getElementById("message");
-        const response = document.getElementById("response");
+        const responseDiv = document.getElementById("response");
 
         button.addEventListener("click", async () => {
             const message = fieldMessage.value;
@@ -28,9 +28,10 @@
                     body: JSON.stringify({ message })
                 });
                 const data = await response.json();
-                response.textContent = data.response;
+                responseDiv.textContent = data.answer;
+
             } catch (error) {
-                response.textContent = "Error connecting with the server";
+                responseDiv.textContent = "Error connecting";
                 console.error(error);
             }
         });
